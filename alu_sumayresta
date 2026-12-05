@@ -1,0 +1,74 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+entity alu_sumayresta is
+	port
+	(
+		Q1          : in  std_logic_vector(7 downto 0);
+		Q2          : in  std_logic_vector(7 downto 0);
+		seleccion   : in  std_logic_vector(1 downto 0);
+		banderillas : out std_logic_vector(3 downto 0);
+		Resultado   : out std_logic_vector(7 downto 0)
+	);
+end alu_sumayresta;
+
+architecture arch_alu_sumayresta of alu_sumayresta is
+begin
+
+	ALU_PROCESS : process (Q1, Q2, seleccion)
+		variable Sum_uns  : unsigned(8 downto 0);
+		variable Diff_uns : unsigned(8 downto 0);
+	begin
+		if (seleccion = "10") then 
+			Sum_uns   := unsigned('0' & Q1) + unsigned('0' & Q2);
+			Resultado <= std_logic_vector(Sum_uns(7 downto 0));
+
+		
+			banderillas(3) <= Sum_uns(7);
+
+			
+			if (Sum_uns(7 downto 0) = x"00") then
+				banderillas(2) <= '1';
+			else
+				banderillas(2) <= '0';
+			end if;
+
+			if ((Q1(7) = '0' and Q2(7) = '0' and Sum_uns(7) = '1') or
+				(Q1(7) = '1' and Q2(7) = '1' and Sum_uns(7) = '0')) then
+				banderillas(1) <= '1';
+			else
+				banderillas(1) <= '0';
+			end if;
+
+			banderillas(0) <= Sum_uns(8);
+
+		elsif (seleccion = "01") then 
+			Diff_uns  := unsigned('0' & Q1) - unsigned('0' & Q2);
+			Resultado <= std_logic_vector(Diff_uns(7 downto 0));
+
+			
+			banderillas(3) <= Diff_uns(7);
+
+			if (Diff_uns(7 downto 0) = x"00") then
+				banderillas(2) <= '1';
+			else
+				banderillas(2) <= '0';
+			end if;
+
+			if ((Q1(7) = '0' and Q2(7) = '1' and Diff_uns(7) = '1') or
+				(Q1(7) = '1' and Q2(7) = '0' and Diff_uns(7) = '0')) then
+				banderillas(1) <= '1';
+			else
+				banderillas(1) <= '0';
+			end if;
+
+			banderillas(0) <= Diff_uns(8);
+
+		else 
+			Resultado   <= x"00";
+			banderillas <= "0000";
+		end if;
+	end process;
+
+end arch_alu_sumayresta;
