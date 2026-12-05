@@ -1,0 +1,173 @@
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity Principal is
+	port
+	(
+		address           : in  std_logic_vector(7 downto 0); 
+		data_in           : in  std_logic_vector(7 downto 0); 
+		selM              : in  std_logic;                    
+		reset             : in  std_logic;                    
+		clock             : in  std_logic;                    
+		puerto_entrada_00 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_01 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_02 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_03 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_04 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_05 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_06 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_07 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_08 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_09 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_10 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_11 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_12 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_13 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_14 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_15 : in  std_logic_vector(7 downto 0);
+		puerto_salida_00  : out std_logic_vector(7 downto 0);
+		puerto_salida_01  : out std_logic_vector(7 downto 0);
+		puerto_salida_02  : out std_logic_vector(7 downto 0);
+		puerto_salida_03  : out std_logic_vector(7 downto 0);
+		puerto_salida_04  : out std_logic_vector(7 downto 0);
+		puerto_salida_05  : out std_logic_vector(7 downto 0);
+		puerto_salida_06  : out std_logic_vector(7 downto 0);
+		puerto_salida_07  : out std_logic_vector(7 downto 0);
+		puerto_salida_08  : out std_logic_vector(7 downto 0);
+		puerto_salida_09  : out std_logic_vector(7 downto 0);
+		puerto_salida_10  : out std_logic_vector(7 downto 0);
+		puerto_salida_11  : out std_logic_vector(7 downto 0);
+		puerto_salida_12  : out std_logic_vector(7 downto 0);
+		puerto_salida_13  : out std_logic_vector(7 downto 0);
+		puerto_salida_14  : out std_logic_vector(7 downto 0);
+		puerto_salida_15  : out std_logic_vector(7 downto 0);
+		data_out          : out std_logic_vector(7 downto 0);
+		HEX3              : out std_logic_vector(6 downto 0); -- data_out alto
+		HEX2              : out std_logic_vector(6 downto 0); -- data_out bajo
+		HEX1              : out std_logic_vector(6 downto 0); -- address alto
+		HEX0              : out std_logic_vector(6 downto 0)  -- address bajo
+	);
+end Principal;
+
+architecture arch_Principal of Principal is
+
+	component Memorias is
+		port
+		(
+			address           : in  std_logic_vector(7 downto 0);
+			data_in           : in  std_logic_vector(7 downto 0);
+			selM              : in  std_logic;
+			clock             : in  std_logic;
+			reset             : in  std_logic;
+			puerto_entrada_00 : in  std_logic_vector(7 downto 0);
+			puerto_entrada_01 : in  std_logic_vector(7 downto 0);
+			puerto_entrada_02 : in  std_logic_vector(7 downto 0);
+			puerto_entrada_03 : in  std_logic_vector(7 downto 0);
+			puerto_entrada_04 : in  std_logic_vector(7 downto 0);
+			puerto_entrada_05 : in  std_logic_vector(7 downto 0);
+			puerto_entrada_06 : in  std_logic_vector(7 downto 0);
+			puerto_entrada_07 : in  std_logic_vector(7 downto 0);
+			puerto_entrada_08 : in  std_logic_vector(7 downto 0);
+			puerto_entrada_09 : in  std_logic_vector(7 downto 0);
+			puerto_entrada_10 : in  std_logic_vector(7 downto 0);
+			puerto_entrada_11 : in  std_logic_vector(7 downto 0);
+			puerto_entrada_12 : in  std_logic_vector(7 downto 0);
+			puerto_entrada_13 : in  std_logic_vector(7 downto 0);
+			puerto_entrada_14 : in  std_logic_vector(7 downto 0);
+			puerto_entrada_15 : in  std_logic_vector(7 downto 0);
+			puerto_salida_00  : out std_logic_vector(7 downto 0);
+			puerto_salida_01  : out std_logic_vector(7 downto 0);
+			puerto_salida_02  : out std_logic_vector(7 downto 0);
+			puerto_salida_03  : out std_logic_vector(7 downto 0);
+			puerto_salida_04  : out std_logic_vector(7 downto 0);
+			puerto_salida_05  : out std_logic_vector(7 downto 0);
+			puerto_salida_06  : out std_logic_vector(7 downto 0);
+			puerto_salida_07  : out std_logic_vector(7 downto 0);
+			puerto_salida_08  : out std_logic_vector(7 downto 0);
+			puerto_salida_09  : out std_logic_vector(7 downto 0);
+			puerto_salida_10  : out std_logic_vector(7 downto 0);
+			puerto_salida_11  : out std_logic_vector(7 downto 0);
+			puerto_salida_12  : out std_logic_vector(7 downto 0);
+			puerto_salida_13  : out std_logic_vector(7 downto 0);
+			puerto_salida_14  : out std_logic_vector(7 downto 0);
+			puerto_salida_15  : out std_logic_vector(7 downto 0);
+			data_out          : out std_logic_vector(7 downto 0)
+		);
+	end component;
+
+	component deco is
+		port
+		(
+			data_in           : in  std_logic_vector(7 downto 0);
+			seg_high          : out std_logic_vector(6 downto 0);
+			seg_low           : out std_logic_vector(6 downto 0)
+		);
+	end component;
+
+	signal mem_data_out : std_logic_vector(7 downto 0);
+	signal data_in_inv  : std_logic_vector(7 downto 0);
+
+begin
+
+	data_out <= mem_data_out;
+
+	-- El dip switch externo cierra a tierra: se invierte para que cerrado = 1 y abierto = 0
+	data_in_inv <= not data_in;
+
+	U_MEM : Memorias
+		port map (
+			address           => address,
+			data_in           => data_in_inv,
+			selM              => selM,
+			clock             => clock,
+			reset             => reset,
+			puerto_entrada_00 => puerto_entrada_00,
+			puerto_entrada_01 => puerto_entrada_01,
+			puerto_entrada_02 => puerto_entrada_02,
+			puerto_entrada_03 => puerto_entrada_03,
+			puerto_entrada_04 => puerto_entrada_04,
+			puerto_entrada_05 => puerto_entrada_05,
+			puerto_entrada_06 => puerto_entrada_06,
+			puerto_entrada_07 => puerto_entrada_07,
+			puerto_entrada_08 => puerto_entrada_08,
+			puerto_entrada_09 => puerto_entrada_09,
+			puerto_entrada_10 => puerto_entrada_10,
+			puerto_entrada_11 => puerto_entrada_11,
+			puerto_entrada_12 => puerto_entrada_12,
+			puerto_entrada_13 => puerto_entrada_13,
+			puerto_entrada_14 => puerto_entrada_14,
+			puerto_entrada_15 => puerto_entrada_15,
+			puerto_salida_00  => puerto_salida_00,
+			puerto_salida_01  => puerto_salida_01,
+			puerto_salida_02  => puerto_salida_02,
+			puerto_salida_03  => puerto_salida_03,
+			puerto_salida_04  => puerto_salida_04,
+			puerto_salida_05  => puerto_salida_05,
+			puerto_salida_06  => puerto_salida_06,
+			puerto_salida_07  => puerto_salida_07,
+			puerto_salida_08  => puerto_salida_08,
+			puerto_salida_09  => puerto_salida_09,
+			puerto_salida_10  => puerto_salida_10,
+			puerto_salida_11  => puerto_salida_11,
+			puerto_salida_12  => puerto_salida_12,
+			puerto_salida_13  => puerto_salida_13,
+			puerto_salida_14  => puerto_salida_14,
+			puerto_salida_15  => puerto_salida_15,
+			data_out          => mem_data_out
+		);
+
+	U_DECO_DATA : deco
+		port map (
+			data_in           => mem_data_out,
+			seg_high          => HEX3,
+			seg_low           => HEX2
+		);
+
+	U_DECO_ADDR : deco
+		port map (
+			data_in           => address,
+			seg_high          => HEX1,
+			seg_low           => HEX0
+		);
+
+end arch_Principal;
