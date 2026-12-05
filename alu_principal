@@ -1,0 +1,73 @@
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity alu_principal is
+	port
+	(
+		Q1          : in  std_logic_vector(7 downto 0); 
+		Q2          : in  std_logic_vector(7 downto 0); 
+		seleccion   : in  std_logic_vector(1 downto 0); 
+		banderillas : out std_logic_vector(3 downto 0); 
+		HEX3        : out std_logic_vector(6 downto 0); 
+		HEX2        : out std_logic_vector(6 downto 0); 
+		HEX1        : out std_logic_vector(6 downto 0); 
+		HEX0        : out std_logic_vector(6 downto 0) 
+	);
+end alu_principal;
+
+architecture arch_alu_principal of alu_principal is
+
+	component alu_sumayresta is
+		port
+		(
+			Q1          : in  std_logic_vector(7 downto 0);
+			Q2          : in  std_logic_vector(7 downto 0);
+			seleccion   : in  std_logic_vector(1 downto 0);
+			banderillas : out std_logic_vector(3 downto 0);
+			Resultado   : out std_logic_vector(7 downto 0)
+		);
+	end component;
+
+	component deco is
+		port
+		(
+			data_in  : in  std_logic_vector(7 downto 0);
+			seg_high : out std_logic_vector(6 downto 0);
+			seg_low  : out std_logic_vector(6 downto 0)
+		);
+	end component;
+
+	signal alu_res_sig : std_logic_vector(7 downto 0);
+	signal Q2_inv      : std_logic_vector(7 downto 0);
+	signal izquierda   : std_logic_vector(7 downto 0);
+
+begin
+
+	Q2_inv <= not Q2;
+
+	izquierda <= alu_res_sig when (seleccion = "10" or seleccion = "01") else Q1;
+
+	U_ALU : alu_sumayresta
+		port map (
+			Q1          => Q1,
+			Q2          => Q2_inv,
+			seleccion   => seleccion,
+			banderillas => banderillas,
+			Resultado   => alu_res_sig
+		);
+
+	U_DECO_IZQ : deco
+		port map (
+			data_in  => izquierda,
+			seg_high => HEX3,
+			seg_low  => HEX2
+		);
+
+	U_DECO_Q2 : deco
+		port map (
+			data_in  => Q2_inv,
+			seg_high => HEX1,
+			seg_low  => HEX0
+		);
+
+end arch_alu_principal;
