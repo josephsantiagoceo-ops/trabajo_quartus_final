@@ -1,0 +1,300 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+entity Memorias is
+	port
+	(
+		address           : in  std_logic_vector(7 downto 0);
+		data_in           : in  std_logic_vector(7 downto 0);
+		selM              : in  std_logic;
+		clock             : in  std_logic;
+		reset             : in  std_logic;
+		puerto_entrada_00 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_01 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_02 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_03 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_04 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_05 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_06 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_07 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_08 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_09 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_10 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_11 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_12 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_13 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_14 : in  std_logic_vector(7 downto 0);
+		puerto_entrada_15 : in  std_logic_vector(7 downto 0);
+		puerto_salida_00  : out std_logic_vector(7 downto 0);
+		puerto_salida_01  : out std_logic_vector(7 downto 0);
+		puerto_salida_02  : out std_logic_vector(7 downto 0);
+		puerto_salida_03  : out std_logic_vector(7 downto 0);
+		puerto_salida_04  : out std_logic_vector(7 downto 0);
+		puerto_salida_05  : out std_logic_vector(7 downto 0);
+		puerto_salida_06  : out std_logic_vector(7 downto 0);
+		puerto_salida_07  : out std_logic_vector(7 downto 0);
+		puerto_salida_08  : out std_logic_vector(7 downto 0);
+		puerto_salida_09  : out std_logic_vector(7 downto 0);
+		puerto_salida_10  : out std_logic_vector(7 downto 0);
+		puerto_salida_11  : out std_logic_vector(7 downto 0);
+		puerto_salida_12  : out std_logic_vector(7 downto 0);
+		puerto_salida_13  : out std_logic_vector(7 downto 0);
+		puerto_salida_14  : out std_logic_vector(7 downto 0);
+		puerto_salida_15  : out std_logic_vector(7 downto 0);
+		data_out          : out std_logic_vector(7 downto 0)
+	);
+end Memorias;
+
+architecture arch_Memorias of Memorias is
+
+	component rom_128x8 is
+		port
+		(
+			address           : in  std_logic_vector(7 downto 0);
+			clock             : in  std_logic;
+			data_out          : out std_logic_vector(7 downto 0)
+		);
+	end component;
+
+	component ram_96x8 is
+		port
+		(
+			address           : in  std_logic_vector(7 downto 0);
+			data_in           : in  std_logic_vector(7 downto 0);
+			selM              : in  std_logic;
+			clock             : in  std_logic;
+			data_out          : out std_logic_vector(7 downto 0)
+		);
+	end component;
+
+	signal rom_data_out : std_logic_vector(7 downto 0);
+	signal ram_data_out : std_logic_vector(7 downto 0);
+
+begin
+
+	U1 : rom_128x8
+		port map (
+			address           => address,
+			clock             => clock,
+			data_out          => rom_data_out
+		);
+
+	U2 : ram_96x8
+		port map (
+			address           => address,
+			data_in           => data_in,
+			selM              => selM,
+			clock             => clock,
+			data_out          => ram_data_out
+		);
+
+	U3 : process (clock, reset)
+	begin
+		if (reset = '0') then
+			puerto_salida_00 <= x"00";
+		elsif (clock'event and clock = '1') then
+			if (address = x"E0" and selM = '1') then
+				puerto_salida_00 <= data_in;
+			end if;
+		end if;
+	end process;
+
+	U4 : process (clock, reset)
+	begin
+		if (reset = '0') then
+			puerto_salida_01 <= x"00";
+		elsif (clock'event and clock = '1') then
+			if (address = x"E1" and selM = '1') then
+				puerto_salida_01 <= data_in;
+			end if;
+		end if;
+	end process;
+
+	U5 : process (clock, reset)
+	begin
+		if (reset = '0') then
+			puerto_salida_02 <= x"00";
+		elsif (clock'event and clock = '1') then
+			if (address = x"E2" and selM = '1') then
+				puerto_salida_02 <= data_in;
+			end if;
+		end if;
+	end process;
+
+	U6 : process (clock, reset)
+	begin
+		if (reset = '0') then
+			puerto_salida_03 <= x"00";
+		elsif (clock'event and clock = '1') then
+			if (address = x"E3" and selM = '1') then
+				puerto_salida_03 <= data_in;
+			end if;
+		end if;
+	end process;
+
+	U7 : process (clock, reset)
+	begin
+		if (reset = '0') then
+			puerto_salida_04 <= x"00";
+		elsif (clock'event and clock = '1') then
+			if (address = x"E4" and selM = '1') then
+				puerto_salida_04 <= data_in;
+			end if;
+		end if;
+	end process;
+
+	U8 : process (clock, reset)
+	begin
+		if (reset = '0') then
+			puerto_salida_05 <= x"00";
+		elsif (clock'event and clock = '1') then
+			if (address = x"E5" and selM = '1') then
+				puerto_salida_05 <= data_in;
+			end if;
+		end if;
+	end process;
+
+	U9 : process (clock, reset)
+	begin
+		if (reset = '0') then
+			puerto_salida_06 <= x"00";
+		elsif (clock'event and clock = '1') then
+			if (address = x"E6" and selM = '1') then
+				puerto_salida_06 <= data_in;
+			end if;
+		end if;
+	end process;
+
+	U10 : process (clock, reset)
+	begin
+		if (reset = '0') then
+			puerto_salida_07 <= x"00";
+		elsif (clock'event and clock = '1') then
+			if (address = x"E7" and selM = '1') then
+				puerto_salida_07 <= data_in;
+			end if;
+		end if;
+	end process;
+
+	U11 : process (clock, reset)
+	begin
+		if (reset = '0') then
+			puerto_salida_08 <= x"00";
+		elsif (clock'event and clock = '1') then
+			if (address = x"E8" and selM = '1') then
+				puerto_salida_08 <= data_in;
+			end if;
+		end if;
+	end process;
+
+	U12 : process (clock, reset)
+	begin
+		if (reset = '0') then
+			puerto_salida_09 <= x"00";
+		elsif (clock'event and clock = '1') then
+			if (address = x"E9" and selM = '1') then
+				puerto_salida_09 <= data_in;
+			end if;
+		end if;
+	end process;
+
+	U13 : process (clock, reset)
+	begin
+		if (reset = '0') then
+			puerto_salida_10 <= x"00";
+		elsif (clock'event and clock = '1') then
+			if (address = x"EA" and selM = '1') then
+				puerto_salida_10 <= data_in;
+			end if;
+		end if;
+	end process;
+
+	U14 : process (clock, reset)
+	begin
+		if (reset = '0') then
+			puerto_salida_11 <= x"00";
+		elsif (clock'event and clock = '1') then
+			if (address = x"EB" and selM = '1') then
+				puerto_salida_11 <= data_in;
+			end if;
+		end if;
+	end process;
+
+	U15 : process (clock, reset)
+	begin
+		if (reset = '0') then
+			puerto_salida_12 <= x"00";
+		elsif (clock'event and clock = '1') then
+			if (address = x"EC" and selM = '1') then
+				puerto_salida_12 <= data_in;
+			end if;
+		end if;
+	end process;
+
+	U16 : process (clock, reset)
+	begin
+		if (reset = '0') then
+			puerto_salida_13 <= x"00";
+		elsif (clock'event and clock = '1') then
+			if (address = x"ED" and selM = '1') then
+				puerto_salida_13 <= data_in;
+			end if;
+		end if;
+	end process;
+
+	U17 : process (clock, reset)
+	begin
+		if (reset = '0') then
+			puerto_salida_14 <= x"00";
+		elsif (clock'event and clock = '1') then
+			if (address = x"EE" and selM = '1') then
+				puerto_salida_14 <= data_in;
+			end if;
+		end if;
+	end process;
+
+	U18 : process (clock, reset)
+	begin
+		if (reset = '0') then
+			puerto_salida_15 <= x"00";
+		elsif (clock'event and clock = '1') then
+			if (address = x"EF" and selM = '1') then
+				puerto_salida_15 <= data_in;
+			end if;
+		end if;
+	end process;
+
+	MUX1 : process (address, rom_data_out, ram_data_out,
+	                puerto_entrada_00, puerto_entrada_01, puerto_entrada_02, puerto_entrada_03,
+	                puerto_entrada_04, puerto_entrada_05, puerto_entrada_06, puerto_entrada_07,
+	                puerto_entrada_08, puerto_entrada_09, puerto_entrada_10, puerto_entrada_11,
+	                puerto_entrada_12, puerto_entrada_13, puerto_entrada_14, puerto_entrada_15)
+	begin
+		if ((to_integer(unsigned(address)) >= 0) and
+			(to_integer(unsigned(address)) <= 127)) then
+			data_out <= rom_data_out;
+		elsif ((to_integer(unsigned(address)) >= 128) and
+			   (to_integer(unsigned(address)) <= 223)) then
+			data_out <= ram_data_out;
+		elsif (address = x"F0") then data_out <= puerto_entrada_00;
+		elsif (address = x"F1") then data_out <= puerto_entrada_01;
+		elsif (address = x"F2") then data_out <= puerto_entrada_02;
+		elsif (address = x"F3") then data_out <= puerto_entrada_03;
+		elsif (address = x"F4") then data_out <= puerto_entrada_04;
+		elsif (address = x"F5") then data_out <= puerto_entrada_05;
+		elsif (address = x"F6") then data_out <= puerto_entrada_06;
+		elsif (address = x"F7") then data_out <= puerto_entrada_07;
+		elsif (address = x"F8") then data_out <= puerto_entrada_08;
+		elsif (address = x"F9") then data_out <= puerto_entrada_09;
+		elsif (address = x"FA") then data_out <= puerto_entrada_10;
+		elsif (address = x"FB") then data_out <= puerto_entrada_11;
+		elsif (address = x"FC") then data_out <= puerto_entrada_12;
+		elsif (address = x"FD") then data_out <= puerto_entrada_13;
+		elsif (address = x"FE") then data_out <= puerto_entrada_14;
+		elsif (address = x"FF") then data_out <= puerto_entrada_15;
+		else data_out <= x"00";
+		end if;
+	end process;
+
+end arch_Memorias;
